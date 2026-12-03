@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101e2c">
+  <meta name="description" content="당신의 선택이 나라의 내일을 바꿉니다. 카드로 만나는 대통령 시뮬레이션, 나라 키우기.">
+  <title>나라 키우기 · 대통령 시뮬레이션</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">본문으로 이동</a>
+  <header class="masthead">
+    <button class="brand" data-action="home" aria-label="나라 키우기 처음으로"><span class="brand-seal" aria-hidden="true">✦</span><span>나라 키우기<small>대통령 시뮬레이션</small></span></button>
+    <div class="header-right"><span id="save-status" class="save-status" role="status">집무실에 오신 것을 환영합니다</span><button id="settings-button" class="icon-button" data-action="settings" aria-label="설정 열기">⚙️</button></div>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <dialog id="settings" class="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-heading"><h2 id="settings-title">집무실 설정</h2><button class="icon-button" data-action="close-settings" aria-label="설정 닫기">✕</button></div>
+    <p class="muted">결정한 순간마다 국정이 자동으로 저장됩니다.</p>
+    <button id="sound-button" class="menu-option" data-action="sound">효과음 끄기</button>
+    <button class="menu-option" data-action="home">처음으로 <span>진행 기록 유지 →</span></button>
+    <p class="keyboard-help"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 선택 · <kbd>Enter</kbd> / <kbd>Space</kbd> 다음</p>
+  </dialog>
+  <dialog id="log-sheet" class="log-sheet" aria-labelledby="sheet-title">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="dialog-heading"><h2 id="sheet-title">국정 기록</h2><button class="icon-button" data-action="close-log" aria-label="국정 기록 닫기">✕</button></div>
+    <div id="sheet-content"></div>
+  </dialog>
+  <noscript><p class="no-script">나라 키우기를 플레이하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+  <script>window.__missingData=[]; window.__dataMissing=function(file){window.__missingData.push(file);console.warn('[나라 키우기] 데이터 파일을 불러오지 못했습니다: '+file);};</script>
+  <script src="data/countries.js" onerror="__dataMissing('countries.js')"></script>
+  <script src="data/endings.js" onerror="__dataMissing('endings.js')"></script>
+  <script src="data/events-a.js" onerror="__dataMissing('events-a.js')"></script>
+  <script src="data/events-b.js" onerror="__dataMissing('events-b.js')"></script>
+  <script src="game.js"></script>
+</body>
+</html>
